@@ -350,7 +350,7 @@ class TestDavProtocol(HttpCase):
         href = self._uid_href(self.calendar, "calendar", event.dav_uid)
         document = self._report(
             self._collection_href(self.calendar, "calendar"),
-            """<?xml version="1.0" encoding="utf-8"?>
+            f"""<?xml version="1.0" encoding="utf-8"?>
             <C:calendar-multiget xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav">
               <D:prop><D:getetag/><C:calendar-data/></D:prop>
               <D:href>{href}</D:href>
@@ -378,7 +378,7 @@ class TestDavProtocol(HttpCase):
         href = self._uid_href(self.addressbook, "addressbook", self.partner.dav_uid)
         document = self._report(
             self._collection_href(self.addressbook, "addressbook"),
-            """<?xml version="1.0" encoding="utf-8"?>
+            f"""<?xml version="1.0" encoding="utf-8"?>
             <A:addressbook-multiget
               xmlns:D="DAV:" xmlns:A="urn:ietf:params:xml:ns:carddav">
               <D:prop><D:getetag/><A:address-data/></D:prop>
