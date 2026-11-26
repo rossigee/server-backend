@@ -354,7 +354,7 @@ class TestDavProtocol(HttpCase):
             <C:calendar-multiget xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav">
               <D:prop><D:getetag/><C:calendar-data/></D:prop>
               <D:href>{href}</D:href>
-            </C:calendar-multiget>"""
+            </C:calendar-multiget>""",
         )
         data = _text(document, "//C:calendar-data")
         self.assertIn("BEGIN:VCALENDAR", data)
@@ -383,7 +383,7 @@ class TestDavProtocol(HttpCase):
               xmlns:D="DAV:" xmlns:A="urn:ietf:params:xml:ns:carddav">
               <D:prop><D:getetag/><A:address-data/></D:prop>
               <D:href>{href}</D:href>
-            </A:addressbook-multiget>"""
+            </A:addressbook-multiget>""",
         )
         address_data = _text(document, "//A:address-data")
         self.assertIn("BEGIN:VCARD", address_data)
