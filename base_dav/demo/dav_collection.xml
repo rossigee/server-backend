@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-
     <!--
         Views used to be defined here as well as in ../views/dav_collection.xml,
         which broke in two ways:
@@ -66,5 +65,4 @@
         whole demo data set for this module. calendar.event has had no `uid`
         column for many versions.
     -->
-
 </odoo>

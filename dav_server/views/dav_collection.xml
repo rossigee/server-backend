@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-
     <!--
         base_dav's form opens with an anonymous <group>, and Odoo 17 refuses to
         use `string` as an inheritance selector, so the group is addressed
@@ -30,5 +29,4 @@
             </field>
         </field>
     </record>
-
 </odoo>

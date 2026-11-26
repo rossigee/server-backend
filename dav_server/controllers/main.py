@@ -875,9 +875,9 @@ class DavController(http.Controller):
     def _unauthorized(self, error):
         _logger.info("dav_server: 401 %s (%s)", request.httprequest.path, error)
         response = http.Response(status=401)
-        response.headers[
-            "WWW-Authenticate"
-        ] = f'Basic realm="{auth.REALM}", charset="UTF-8"'
+        response.headers["WWW-Authenticate"] = (
+            f'Basic realm="{auth.REALM}", charset="UTF-8"'
+        )
         response.headers["DAV"] = DAV_COMPLIANCE
         return response
 
