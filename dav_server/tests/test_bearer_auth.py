@@ -14,15 +14,7 @@ contract that work relies on:
 * an unknown key validates for neither scope.
 """
 
-from datetime import timedelta
-
-from odoo import fields
 from odoo.tests.common import TransactionCase
-
-
-def _in_an_hour():
-    # Odoo 18 requires an explicit expiration date for API keys.
-    return fields.Datetime.now() + timedelta(hours=1)
 
 
 class TestDavBearerAuth(TransactionCase):
@@ -41,7 +33,8 @@ class TestDavBearerAuth(TransactionCase):
         key = (
             self.env["res.users.apikeys"]
             .with_user(user)
-            ._generate("dav", "dav bearer test key", _in_an_hour())
+            .sudo()
+            ._generate("dav", "dav bearer test key", None)
         )
         apikeys = self.env["res.users.apikeys"]
         self.assertEqual(
@@ -59,7 +52,8 @@ class TestDavBearerAuth(TransactionCase):
         key = (
             self.env["res.users.apikeys"]
             .with_user(user)
-            ._generate(None, "unscoped test key", _in_an_hour())
+            .sudo()
+            ._generate(None, "unscoped test key", None)
         )
         apikeys = self.env["res.users.apikeys"]
         self.assertEqual(

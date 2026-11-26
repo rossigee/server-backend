@@ -49,7 +49,7 @@ WEEKDAY_FIELDS = {
 
 # iCalendar PARTSTAT -> Odoo calendar.attendee.state
 PARTSTAT_TO_ODOO = {
-    "NEEDS-ACTION": "needsAction",
+    "NEEDS-ACTION": "needs-action",
     "ACCEPTED": "accepted",
     "TENTATIVE": "tentative",
     "DECLINED": "declined",
@@ -204,7 +204,7 @@ def _add_attendees(component, event):
         if not partner.email:
             continue
         address = _mail_address(partner.email, partner.name)
-        state = states.get(partner.id, "needsAction")
+        state = states.get(partner.id, "needs-action")
         partstat = ODOO_TO_PARTSTAT.get(state, "NEEDS-ACTION")
         address.params["PARTSTAT"] = vText(partstat)
         address.params["ROLE"] = vText("REQ-PARTICIPANT")
