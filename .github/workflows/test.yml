@@ -38,10 +38,12 @@ jobs:
           - container: ghcr.io/oca/oca-ci/py3.10-odoo18.0:latest
             name: test with Odoo
             pgport: 55432
+            httpport: 18069
           - container: ghcr.io/oca/oca-ci/py3.10-ocb18.0:latest
             name: test with OCB
             makepot: "true"
             pgport: 55433
+            httpport: 18070
     services:
       postgres:
         image: postgres:12.0
@@ -56,10 +58,15 @@ jobs:
       OCA_ENABLE_CHECKLOG_ODOO: "1"
       PGHOST: 127.0.0.1
       PGPORT: ${{ matrix.pgport }}
+      ODOO_RC: /tmp/odoo-ci.cfg
     steps:
       - uses: taiki-e/checkout-action@a1017a6d38f42605302ea74fe3ca85733eb61b75 # main, includes token input
         with:
           token: ${{ github.token }}
+      - name: Configure Odoo HTTP port
+        run: |
+          cp /etc/odoo.cfg "$ODOO_RC"
+          printf 'http_port = %s\n' "${{ matrix.httpport }}" >> "$ODOO_RC"
       - name: Install addons and dependencies
         run: oca_install_addons
       - name: Check licenses
