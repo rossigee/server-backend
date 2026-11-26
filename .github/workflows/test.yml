@@ -52,7 +52,7 @@ jobs:
     env:
       OCA_ENABLE_CHECKLOG_ODOO: "1"
     steps:
-      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
+      - uses: taiki-e/checkout-action@a1017a6d38f42605302ea74fe3ca85733eb61b75 # main, includes token input
         with:
           token: ${{ github.token }}
       - name: Install addons and dependencies
