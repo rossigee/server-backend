@@ -6,7 +6,7 @@
     "summary": "CalDAV and CardDAV endpoint served directly by Odoo",
     "version": "18.0.1.2.0",
     "category": "Extra Tools",
-    "author": "Ross Golder",
+    "author": "Ross Golder, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "website": "https://github.com/OCA/server-backend",
     "depends": [
