@@ -122,7 +122,8 @@ class TestDavProtocol(HttpCase):
         key = (
             self.env["res.users.apikeys"]
             .with_user(self.user)
-            ._generate("dav", "dav api key test")
+            .sudo()
+            ._generate("dav", "dav api key test", None)
         )
         response = self._dav_request(
             "PROPFIND",
@@ -148,7 +149,8 @@ class TestDavProtocol(HttpCase):
         key = (
             self.env["res.users.apikeys"]
             .with_user(self.user)
-            ._generate("rpc", "rpc key must not work for dav")
+            .sudo()
+            ._generate("rpc", "rpc key must not work for dav", None)
         )
         response = self._dav_request(
             "PROPFIND",
@@ -165,7 +167,8 @@ class TestDavProtocol(HttpCase):
         key = (
             self.env["res.users.apikeys"]
             .with_user(self.user)
-            ._generate("dav", "2fa dav key")
+            .sudo()
+            ._generate("dav", "2fa dav key", None)
         )
         self.user.totp_secret = "JBSWY3DPEHPK3PXP"
         response = self._dav_request(
