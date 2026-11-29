@@ -8,10 +8,10 @@ typing a URL, but the redirect target still has to be reachable from the client.
 Address the client at the collection URL directly, substituting your own login.
 Note that Odoo logins contain ``@`` and sometimes ``+``:
 
-.. code-block:: text
-
-    Calendars:    https://<host>/dav/caldav/<your-login>/
-    Address book: https://<host>/dav/carddav/<your-login>/
+```text
+Calendars:    https://<host>/dav/caldav/<your-login>/
+Address book: https://<host>/dav/carddav/<your-login>/
+```
 
 In practice you rarely type these: after pointing DAVx5 or Thunderbird at
 ``https://<host>/dav/``, both home sets are discovered from the principal and

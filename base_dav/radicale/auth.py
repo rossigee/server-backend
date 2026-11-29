@@ -21,9 +21,12 @@ class Auth(BaseAuth):
             return ""
         try:
             env = request.env
-            credential = {"type": "password", "login": login, "password": password}
-            auth_info = env["res.users"]._login(env.cr.dbname, credential, {})
-            uid = auth_info.get("uid") if auth_info else None
+            auth_info = env["res.users"].authenticate(
+                env.cr.dbname,
+                {"type": "password", "login": login, "password": password},
+                {},
+            )
+            uid = auth_info and auth_info.get("uid")
             if uid:
                 request.update_env(user=uid)
                 return login

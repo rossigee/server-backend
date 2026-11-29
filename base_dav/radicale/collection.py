@@ -203,7 +203,8 @@ class Collection(RadicaleBaseCollection):
                 if item.href:
                     yield item.href
 
-        token = f"http://radicale.org/ns/sync/{self.etag.strip(chr(34))}"
+        etag = self.etag.strip('"')
+        token = f"http://radicale.org/ns/sync/{etag}"
         if old_token:
             raise ValueError("Sync tokens are not supported")
         return token, hrefs_iter()
